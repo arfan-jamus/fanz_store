@@ -1,0 +1,1749 @@
+
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FANZ STORE - Online Shop & Digital Store</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Orbitron (Judul Cyberpunk) & Plus Jakarta Sans (Teks UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Orbitron', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#070b1a',
+                            card: '#0f172a',
+                            cyan: '#00f0ff',
+                            blue: '#3b82f6',
+                            purple: '#a855f7',
+                            pink: '#ec4899',
+                        }
+                    },
+                    boxShadow: {
+                        'neon-cyan': '0 0 15px rgba(0, 240, 255, 0.35), 0 0 30px rgba(0, 240, 255, 0.15)',
+                        'neon-purple': '0 0 15px rgba(168, 85, 247, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070b1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00f0ff, #a855f7);
+            border-radius: 10px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Background Cyber Grid & Glow */
+        body {
+            background-color: #060914;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            color: #f8fafc;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-strong {
+            background: rgba(10, 15, 32, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+
+        /* Neon Text & Borders */
+        .text-glow-cyan {
+            text-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
+        }
+        .text-glow-purple {
+            text-shadow: 0 0 12px rgba(168, 85, 247, 0.7);
+        }
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 240, 255, 0.6);
+            box-shadow: 0 10px 25px -5px rgba(0, 240, 255, 0.25), 0 0 15px rgba(168, 85, 247, 0.2);
+        }
+
+        /* Animasi Modal & Drawer */
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(0, 240, 255, 0.4); }
+            50% { box-shadow: 0 0 22px rgba(168, 85, 247, 0.7); }
+        }
+        .pulse-glow {
+            animation: pulseGlow 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen pb-24">
+
+    <!-- ==================== HEADER (STICKY) ==================== -->
+    <header class="sticky top-0 z-40 glass-strong border-b border-cyan-500/20">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('home')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-600 to-purple-600 flex items-center justify-center shadow-neon-cyan shrink-0">
+                    <i class="fa-solid fa-bolt text-white text-lg"></i>
+                </div>
+                <div class="leading-tight">
+                    <h1 class="font-display font-black text-base sm:text-lg tracking-wider bg-gradient-to-r from-cyan-300 via-white to-purple-300 bg-clip-text text-transparent">
+                        FANZ STORE
+                    </h1>
+                    <p class="text-[10px] sm:text-xs text-cyan-300/80 font-medium tracking-wide">Online Shop & Digital Store</p>
+                </div>
+            </div>
+
+            <!-- Search Bar (Desktop) -->
+            <div class="hidden md:flex flex-1 max-w-md mx-4 relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-cyan-400/70 text-sm"></i>
+                <input 
+                    type="text" 
+                    id="searchInputDesktop"
+                    oninput="handleSearch(this.value)"
+                    placeholder="Cari game, voucher, atau aplikasi premium..."
+                    class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 text-sm text-white placeholder-slate-400 transition"
+                >
+            </div>
+
+            <!-- Header Actions -->
+            <div class="flex items-center gap-2">
+                <!-- Toggle Search (Mobile) -->
+                <button 
+                    onclick="toggleMobileSearch()"
+                    class="md:hidden w-10 h-10 rounded-xl glass flex items-center justify-center text-cyan-300 hover:bg-cyan-500/20 transition"
+                    aria-label="Cari Produk"
+                >
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <!-- Cart Button -->
+                <button 
+                    onclick="toggleCartDrawer(true)"
+                    class="relative w-10 h-10 rounded-xl glass flex items-center justify-center text-white hover:border-cyan-400 transition"
+                    aria-label="Keranjang Belanja"
+                >
+                    <i class="fa-solid fa-cart-shopping text-cyan-300"></i>
+                    <span 
+                        id="cartBadge"
+                        class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-[10px] font-bold flex items-center justify-center border border-slate-900 shadow-lg"
+                    >0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Search Drawer -->
+        <div id="mobileSearchBar" class="hidden md:hidden px-4 pb-3 animate-fade-in">
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-cyan-400/70 text-sm"></i>
+                <input 
+                    type="text" 
+                    id="searchInputMobile"
+                    oninput="handleSearch(this.value)"
+                    placeholder="Cari Mobile Legends, Netflix, PLN..."
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/40 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-400"
+                >
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="max-w-6xl mx-auto px-4 pt-4">
+
+        <!-- ========== VIEW 1: BERANDA (HOME) ========== -->
+        <section id="view-home" class="space-y-6">
+
+            <!-- HERO BANNER CYBERPUNK -->
+            <div class="relative rounded-2xl overflow-hidden border border-cyan-400/30 shadow-neon-cyan min-h-[200px] sm:min-h-[260px] flex items-end">
+                <!-- Background Image / Futuristic Gradient Layer -->
+                <div class="absolute inset-0 bg-gradient-to-br from-[#09122c] via-[#131138] to-[#0a1936]"></div>
+                <!-- Neon Accent Lights matching Anime Banner -->
+                <div class="absolute -top-10 -left-10 w-64 h-64 rounded-full bg-cyan-500/25 blur-3xl"></div>
+                <div class="absolute -bottom-10 right-0 w-72 h-72 rounded-full bg-purple-600/30 blur-3xl"></div>
+                <!-- Decorative Cyber Grid Lines -->
+                <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(90deg, rgba(0,240,255,0.2) 1px, transparent 1px), linear-gradient(rgba(168,85,247,0.2) 1px, transparent 1px); background-size: 28px 28px;"></div>
+                
+                <!-- Cyber Store Illustration Silhouette / Right Visual -->
+                <div class="absolute right-3 sm:right-8 top-4 sm:top-6 bottom-0 flex items-center opacity-90 pointer-events-none">
+                    <div class="relative w-32 h-32 sm:w-48 sm:h-48 rounded-2xl glass border border-cyan-400/40 flex flex-col items-center justify-center p-3 rotate-3 shadow-neon-purple">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-cyan-400 to-purple-600 flex items-center justify-center mb-2 shadow-lg">
+                            <i class="fa-solid fa-gamepad text-3xl sm:text-4xl text-white"></i>
+                        </div>
+                        <span class="font-display text-[10px] sm:text-xs font-bold tracking-widest text-cyan-300">24/7 INSTANT</span>
+                        <span class="text-[9px] sm:text-[10px] text-purple-200 mt-0.5">Proses Detik Hitungan</span>
+                        <!-- Floating Mini Badges -->
+                        <div class="absolute -left-6 top-4 glass px-2 py-1 rounded-lg border border-cyan-400/50 text-[10px] font-bold text-cyan-300 -rotate-6">
+                            <i class="fa-solid fa-gem mr-1"></i>DM
+                        </div>
+                        <div class="absolute -right-3 bottom-6 glass px-2 py-1 rounded-lg border border-purple-400/50 text-[10px] font-bold text-purple-300 rotate-6">
+                            <i class="fa-solid fa-shield-halved mr-1"></i>Aman
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Text Content -->
+                <div class="relative z-10 p-5 sm:p-8 max-w-xl w-full bg-gradient-to-t from-[#060914]/95 via-[#060914]/60 to-transparent">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-[11px] font-semibold mb-3">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        PROMO FLASH SALE • DISKON s/d 35%
+                    </div>
+                    <h2 class="font-display font-black text-2xl sm:text-4xl tracking-wider text-white leading-tight text-glow-cyan">
+                        FANZ <span class="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">STORE</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed max-w-md">
+                        Pusat top-up game, voucher digital, aplikasi premium & PPOB termurah se-Indonesia. Proses otomatis 1-3 detik!
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2.5 mt-4">
+                        <button 
+                            onclick="document.getElementById('katalogSection').scrollIntoView({behavior:'smooth'})"
+                            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-xs sm:text-sm shadow-neon-cyan transition flex items-center gap-2"
+                        >
+                            <i class="fa-solid fa-fire"></i> Belanja Sekarang
+                        </button>
+                        <button 
+                            onclick="switchTab('help')"
+                            class="px-4 py-2.5 rounded-xl glass border border-purple-400/40 text-purple-200 hover:bg-purple-500/20 font-semibold text-xs sm:text-sm transition flex items-center gap-2"
+                        >
+                            <i class="fa-brands fa-whatsapp"></i> Hubungi CS
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INFO TICKER / TRUST BADGES -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+                <div class="glass rounded-xl p-3 flex items-center gap-2.5 border border-cyan-500/20">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] sm:text-xs font-bold text-white">Proses Cepat</p>
+                        <p class="text-[10px] text-slate-400 hidden sm:block">Otomatis 24 Jam</p>
+                    </div>
+                </div>
+                <div class="glass rounded-xl p-3 flex items-center gap-2.5 border border-purple-500/20">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-shield-check"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] sm:text-xs font-bold text-white">100% Legal</p>
+                        <p class="text-[10px] text-slate-400 hidden sm:block">Garansi Resmi</p>
+                    </div>
+                </div>
+                <div class="glass rounded-xl p-3 flex items-center gap-2.5 border border-pink-500/20">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-pink-500/15 text-pink-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] sm:text-xs font-bold text-white">QRIS & E-Wallet</p>
+                        <p class="text-[10px] text-slate-400 hidden sm:block">Bayar Mudah</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KATEGORI PRODUK (FILTER TAB/CHIP) -->
+            <div id="katalogSection" class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-display font-bold text-sm sm:text-base tracking-wide text-white flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-cyan-400"></i> KATEGORI PRODUK
+                    </h3>
+                    <span id="productCount" class="text-xs text-slate-400 font-medium">Menampilkan 12 item</span>
+                </div>
+
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryTabs">
+                    <!-- Diisi oleh JavaScript -->
+                </div>
+
+                <!-- Sub-Filter Khusus Suntik Sosmed (Followers / Like / Views) -->
+                <div id="smmSubFilters" class="hidden flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+                    <span class="text-[10px] font-bold text-cyan-400 uppercase tracking-wider shrink-0 mr-1">
+                        <i class="fa-solid fa-filter mr-1"></i>Layanan:
+                    </span>
+                    <div id="smmSubFilterButtons" class="flex gap-2"></div>
+                </div>
+            </div>
+
+            <!-- KATALOG PRODUK (GRID) -->
+            <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                <!-- Kartu Produk Diisi oleh JavaScript -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="emptyState" class="hidden glass rounded-2xl p-10 text-center space-y-3">
+                <i class="fa-solid fa-ghost text-4xl text-purple-400"></i>
+                <p class="text-sm font-semibold text-white">Produk tidak ditemukan</p>
+                <p class="text-xs text-slate-400">Coba kata kunci lain atau pilih kategori "Semua".</p>
+                <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-xs font-bold hover:bg-cyan-500/30 transition">
+                    Reset Pencarian
+                </button>
+            </div>
+        </section>
+
+        <!-- ========== VIEW 2: RIWAYAT TRANSAKSI ========== -->
+        <section id="view-history" class="hidden space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-clock-rotate-left text-cyan-400"></i> Riwayat Transaksi
+                </h2>
+                <button onclick="clearHistory()" class="text-xs text-pink-400 hover:text-pink-300 font-medium">
+                    <i class="fa-solid fa-trash mr-1"></i> Hapus Semua
+                </button>
+            </div>
+            <div id="historyList" class="space-y-3">
+                <!-- Diisi oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- ========== VIEW 3: BANTUAN / CS ========== -->
+        <section id="view-help" class="hidden space-y-4">
+            <div class="glass rounded-2xl p-6 border border-cyan-500/20 text-center space-y-3">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center shadow-neon-cyan">
+                    <i class="fa-solid fa-headset text-3xl text-white"></i>
+                </div>
+                <h2 class="font-display font-bold text-lg text-white">Pusat Bantuan FANZ STORE</h2>
+                <p class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
+                    Ada kendala pesanan atau pertanyaan seputar top-up? Tim Customer Service kami siap membantu setiap hari pukul 08:00 - 24:00 WIB.
+                </p>
+                <div class="grid sm:grid-cols-2 gap-3 pt-2 max-w-md mx-auto">
+                    <a href="https://wa.me/6281234567890" target="_blank" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/30 font-bold text-sm transition">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Chat WhatsApp
+                    </a>
+                    <a href="https://t.me/" target="_blank" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-sky-600/20 border border-sky-500/40 text-sky-300 hover:bg-sky-600/30 font-bold text-sm transition">
+                        <i class="fa-brands fa-telegram text-lg"></i> Telegram CS
+                    </a>
+                </div>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="glass rounded-2xl p-5 space-y-3 border border-purple-500/20">
+                <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                    <i class="fa-solid fa-circle-question text-purple-400"></i> Pertanyaan Umum (FAQ)
+                </h3>
+                <div class="space-y-2 text-xs sm:text-sm">
+                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700/60">
+                        <p class="font-bold text-cyan-300">Berapa lama proses top-up masuk?</p>
+                        <p class="text-slate-300 mt-1">Pesanan diproses otomatis dalam 1-3 detik setelah pembayaran terkonfirmasi.</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700/60">
+                        <p class="font-bold text-cyan-300">Bagaimana cara menemukan User ID & Zone ID?</p>
+                        <p class="text-slate-300 mt-1">Masuk ke profil game Anda, lalu salin angka ID yang tertera di bawah nickname Anda.</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-700/60">
+                        <p class="font-bold text-cyan-300">Apakah pembayaran di FANZ STORE aman?</p>
+                        <p class="text-slate-300 mt-1">Ya, seluruh transaksi dilengkapi sistem enkripsi & garansi 100% uang kembali jika gagal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION BAR (APK STYLE) ==================== -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 glass-strong border-t border-cyan-500/25">
+        <div class="max-w-lg mx-auto grid grid-cols-4 px-2 py-1.5">
+            <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-xl text-cyan-400 transition">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span class="text-[10px] font-bold">Beranda</span>
+            </button>
+            <button onclick="switchTab('history')" id="nav-history" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-xl text-slate-400 hover:text-cyan-300 transition">
+                <i class="fa-solid fa-receipt text-lg"></i>
+                <span class="text-[10px] font-semibold">Riwayat</span>
+            </button>
+            <button onclick="toggleCartDrawer(true)" class="nav-btn relative flex flex-col items-center gap-1 py-1.5 rounded-xl text-slate-400 hover:text-cyan-300 transition">
+                <div class="relative">
+                    <i class="fa-solid fa-cart-shopping text-lg"></i>
+                    <span id="cartBadgeNav" class="hidden absolute -top-2 -right-3 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+                </div>
+                <span class="text-[10px] font-semibold">Keranjang</span>
+            </button>
+            <button onclick="switchTab('help')" id="nav-help" class="nav-btn flex flex-col items-center gap-1 py-1.5 rounded-xl text-slate-400 hover:text-cyan-300 transition">
+                <i class="fa-solid fa-headset text-lg"></i>
+                <span class="text-[10px] font-semibold">Bantuan</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== MODAL DETAIL & PEMESANAN ==================== -->
+    <div id="productModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+        <div class="glass-strong w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-cyan-500/40 max-h-[92vh] overflow-y-auto animate-slide-up">
+            <!-- Modal Header -->
+            <div class="sticky top-0 z-10 glass-strong px-5 py-4 border-b border-slate-700/60 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div id="modalIcon" class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl shadow-lg"></div>
+                    <div>
+                        <h3 id="modalTitle" class="font-bold text-base text-white leading-tight">Nama Produk</h3>
+                        <p id="modalCategory" class="text-[11px] text-cyan-300 font-medium">Kategori</p>
+                    </div>
+                </div>
+                <button onclick="closeProductModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 space-y-5">
+                <!-- Step 1: Data Akun / Tujuan -->
+                <div class="space-y-2.5">
+                    <label id="modalStep1Label" class="text-xs font-bold text-cyan-300 uppercase tracking-wider flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px]">1</span>
+                        Masukkan Data Tujuan
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input 
+                            type="text" 
+                            id="inputTargetId"
+                            placeholder="User ID / No. HP / Email"
+                            class="sm:col-span-2 w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white"
+                        >
+                        <input 
+                            type="text" 
+                            id="inputZoneId"
+                            placeholder="Zone / Server ID"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white"
+                        >
+                    </div>
+                    <!-- Estimasi Info Khusus Suntik Sosmed -->
+                    <div id="smmEstimateBox" class="hidden rounded-xl bg-cyan-500/10 border border-cyan-500/30 px-3 py-2 flex items-center justify-between text-[11px]">
+                        <span class="text-cyan-200 flex items-center gap-1.5">
+                            <i class="fa-solid fa-bolt text-cyan-400"></i> Estimasi: <strong id="smmEstimateText" class="text-white">5–30 Menit</strong>
+                        </span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">GARANSI</span>
+                    </div>
+                    <!-- Catatan Keamanan Khusus Suntik Sosmed -->
+                    <div id="smmNoteBox" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/30 px-3 py-2 text-[11px] text-amber-200 leading-relaxed">
+                        <i class="fa-solid fa-circle-exclamation text-amber-400 mr-1"></i>
+                        <strong>Catatan:</strong> Pastikan akun <strong>tidak di-private</strong> selama proses berlangsung. Estimasi masuk 5–30 menit secara bertahap & aman.
+                    </div>
+                </div>
+
+                <!-- Selector Jenis Layanan Khusus Suntik Sosmed (Followers / Like / Views) -->
+                <div id="smmServiceTypeSection" class="hidden space-y-2.5">
+                    <label class="text-xs font-bold text-cyan-300 uppercase tracking-wider flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px]">2</span>
+                        Pilih Jenis Layanan
+                    </label>
+                    <div id="smmServiceTypeGrid" class="grid grid-cols-3 gap-2">
+                        <!-- Diisi oleh JS -->
+                    </div>
+                </div>
+
+                <!-- Step 2: Pilih Nominal -->
+                <div class="space-y-2.5">
+                    <label id="modalStep2Label" class="text-xs font-bold text-cyan-300 uppercase tracking-wider flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px]">2</span>
+                        Pilih Nominal / Paket
+                    </label>
+                    <div id="nominalGrid" class="grid grid-cols-2 gap-2.5">
+                        <!-- Diisi oleh JS -->
+                    </div>
+                    <!-- Input Nominal Kustom Khusus Transfer E-Wallet -->
+                    <div id="customNominalWrapper" class="hidden pt-1 space-y-1.5">
+                        <label class="text-[11px] text-slate-300 font-semibold flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen-to-square text-purple-400"></i> Atau masukkan nominal kustom (Min. Rp 10.000)
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-cyan-400">Rp</span>
+                            <input 
+                                type="number" 
+                                id="inputCustomNominal"
+                                min="10000"
+                                step="1000"
+                                oninput="handleCustomNominalInput(this.value)"
+                                placeholder="Contoh: 75000"
+                                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-purple-400 focus:outline-none text-sm text-white font-semibold"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Metode Pembayaran -->
+                <div class="space-y-2.5">
+                    <label id="modalStep3Label" class="text-xs font-bold text-cyan-300 uppercase tracking-wider flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px]">3</span>
+                        Metode Pembayaran
+                    </label>
+                    <div id="paymentGrid" class="grid grid-cols-3 gap-2">
+                        <!-- Diisi oleh JS -->
+                    </div>
+                </div>
+
+                <!-- Ringkasan Harga -->
+                <div class="rounded-2xl bg-slate-900/90 border border-cyan-500/25 p-4 space-y-2">
+                    <div id="adminFeeRow" class="hidden space-y-1 text-xs border-b border-slate-800 pb-2">
+                        <div class="flex justify-between text-slate-400">
+                            <span>Nominal Transfer</span>
+                            <span id="modalNominalBase" class="text-slate-200 font-semibold">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between text-slate-400">
+                            <span>Biaya Admin</span>
+                            <span id="modalAdminFee" class="text-amber-300 font-semibold">Rp 0</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] text-slate-400">Total Pembayaran</p>
+                            <p id="modalTotalPrice" class="font-display font-bold text-lg text-cyan-300">Rp 0</p>
+                        </div>
+                        <div class="text-right">
+                            <span id="modalSelectedPayment" class="text-[11px] px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 font-semibold border border-purple-500/30">QRIS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi -->
+                <div class="grid grid-cols-2 gap-3 pb-2">
+                    <button 
+                        onclick="addToCartFromModal()"
+                        class="py-3 rounded-xl glass border border-cyan-400/50 text-cyan-300 hover:bg-cyan-500/15 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2"
+                    >
+                        <i class="fa-solid fa-cart-plus"></i> + Keranjang
+                    </button>
+                    <button 
+                        onclick="buyNowFromModal()"
+                        class="py-3 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-neon-cyan transition flex items-center justify-center gap-2"
+                    >
+                        <i class="fa-solid fa-bolt"></i> Beli Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE-OVER KERANJANG BELANJA ==================== -->
+    <div id="cartDrawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm">
+        <div class="glass-strong w-full max-w-md h-full flex flex-col border-l border-cyan-500/30 animate-fade-in">
+            <!-- Header Drawer -->
+            <div class="p-4 border-b border-slate-700/60 flex items-center justify-between">
+                <h3 class="font-display font-bold text-base text-white flex items-center gap-2">
+                    <i class="fa-solid fa-cart-shopping text-cyan-400"></i> Keranjang Belanja
+                </h3>
+                <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- List Item Keranjang -->
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- Diisi oleh JS -->
+            </div>
+
+            <!-- Footer Total & Checkout -->
+            <div class="p-4 border-t border-slate-700/60 bg-slate-950/70 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs text-slate-400">Total Tagihan</span>
+                    <span id="cartTotalPrice" class="font-display font-bold text-lg text-cyan-300">Rp 0</span>
+                </div>
+                <button 
+                    onclick="checkoutCart()"
+                    class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 text-white font-bold text-sm shadow-neon-cyan hover:opacity-95 transition flex items-center justify-center gap-2"
+                >
+                    <i class="fa-solid fa-lock"></i> Checkout Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL SUKSES / INVOICE ==================== -->
+    <div id="invoiceModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-strong w-full max-w-sm rounded-3xl border border-emerald-400/40 p-6 text-center space-y-4 animate-fade-in">
+            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-emerald-400 text-3xl shadow-lg">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <h3 class="font-display font-bold text-lg text-white">Pembayaran Berhasil!</h3>
+                <p class="text-xs text-slate-300 mt-1">Pesanan Anda sedang diproses secara otomatis.</p>
+            </div>
+            <div class="rounded-2xl bg-slate-900/90 border border-slate-700 p-3.5 text-left text-xs space-y-1.5">
+                <div class="flex justify-between">
+                    <span class="text-slate-400">No. Invoice</span>
+                    <span id="invNumber" class="font-mono font-bold text-cyan-300">FNZ-000000</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Metode Bayar</span>
+                    <span id="invPayment" class="font-semibold text-white">QRIS</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Total Bayar</span>
+                    <span id="invTotal" class="font-bold text-emerald-400">Rp 0</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Status</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">SUKSES</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button onclick="closeInvoiceModal(); switchTab('history');" class="py-2.5 rounded-xl glass border border-cyan-500/40 text-cyan-300 text-xs font-bold hover:bg-cyan-500/15 transition">
+                    Lihat Riwayat
+                </button>
+                <button onclick="closeInvoiceModal()" class="py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 text-xs font-bold transition">
+                    Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[70] glass-strong px-4 py-2.5 rounded-xl border border-cyan-400/50 text-xs font-bold text-white shadow-neon-cyan flex items-center gap-2 animate-fade-in">
+        <i id="toastIcon" class="fa-solid fa-circle-info text-cyan-400"></i>
+        <span id="toastMessage">Notifikasi</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- 1. DATA KATEGORI ---
+        const categories = [
+            { id: 'all', name: 'Semua', icon: 'fa-border-all' },
+            { id: 'game', name: 'Top Up Game', icon: 'fa-gamepad' },
+            { id: 'smm', name: 'Suntik Sosmed', icon: 'fa-rocket' },
+            { id: 'ewallet', name: 'Transfer E-Wallet', icon: 'fa-wallet' },
+            { id: 'voucher', name: 'Voucher Digital', icon: 'fa-ticket' },
+            { id: 'app', name: 'Aplikasi Premium', icon: 'fa-crown' },
+            { id: 'akun', name: 'Akun & Item', icon: 'fa-user-shield' },
+            { id: 'ppob', name: 'Pulsa & PPOB', icon: 'fa-bolt' }
+        ];
+
+        // --- 2. DATA PRODUK ---
+        const products = [
+            {
+                id: 1,
+                name: 'Mobile Legends Diamonds',
+                publisher: 'Moonton',
+                category: 'game',
+                badge: 'TERLARIS',
+                badgeColor: 'from-pink-500 to-purple-600',
+                discount: '-15%',
+                rating: '4.9',
+                icon: 'fa-gem',
+                gradient: 'from-blue-600 via-cyan-500 to-indigo-700',
+                requireZone: true,
+                placeholderId: 'User ID (Contoh: 12345678)',
+                packages: [
+                    { label: '86 Diamonds', price: 21500 },
+                    { label: '172 Diamonds', price: 42000 },
+                    { label: '257 Diamonds', price: 62500 },
+                    { label: 'Weekly Diamond Pass', price: 28000 }
+                ]
+            },
+            {
+                id: 2,
+                name: 'Free Fire Diamonds',
+                publisher: 'Garena',
+                category: 'game',
+                badge: 'PROMO',
+                badgeColor: 'from-orange-500 to-red-500',
+                discount: '-12%',
+                rating: '4.8',
+                icon: 'fa-fire',
+                gradient: 'from-orange-500 via-amber-500 to-red-600',
+                requireZone: false,
+                placeholderId: 'Player ID Free Fire',
+                packages: [
+                    { label: '140 Diamonds', price: 19000 },
+                    { label: '355 Diamonds', price: 47500 },
+                    { label: '720 Diamonds', price: 94000 },
+                    { label: 'Membership Mingguan', price: 29500 }
+                ]
+            },
+            {
+                id: 3,
+                name: 'Genshin Impact Crystal',
+                publisher: 'HoYoverse',
+                category: 'game',
+                badge: 'HOT',
+                badgeColor: 'from-cyan-500 to-blue-600',
+                discount: '-10%',
+                rating: '4.9',
+                icon: 'fa-star',
+                gradient: 'from-indigo-500 via-purple-500 to-cyan-500',
+                requireZone: true,
+                placeholderId: 'UID Genshin',
+                packages: [
+                    { label: '300 + 30 Genesis', price: 72000 },
+                    { label: '980 + 110 Genesis', price: 225000 },
+                    { label: 'Blessing Welkin Moon', price: 69000 },
+                    { label: '1980 + 260 Genesis', price: 449000 }
+                ]
+            },
+            {
+                id: 4,
+                name: 'Valorant Points (VP)',
+                publisher: 'Riot Games',
+                category: 'game',
+                badge: 'INSTANT',
+                badgeColor: 'from-rose-500 to-pink-600',
+                discount: '-8%',
+                rating: '4.9',
+                icon: 'fa-crosshairs',
+                gradient: 'from-rose-600 via-red-600 to-slate-900',
+                requireZone: false,
+                placeholderId: 'Riot ID (Nama#TAG)',
+                packages: [
+                    { label: '475 VP', price: 54000 },
+                    { label: '1000 VP', price: 108000 },
+                    { label: '2050 VP', price: 215000 },
+                    { label: '3650 VP', price: 375000 }
+                ]
+            },
+            {
+                id: 5,
+                name: 'Spotify Premium',
+                publisher: 'Spotify AB',
+                category: 'app',
+                badge: 'BEST DEAL',
+                badgeColor: 'from-emerald-500 to-teal-600',
+                discount: '-35%',
+                rating: '5.0',
+                icon: 'fa-music',
+                gradient: 'from-emerald-500 via-green-600 to-slate-900',
+                requireZone: false,
+                placeholderId: 'Email Akun Spotify',
+                packages: [
+                    { label: '1 Bulan Individual', price: 18000 },
+                    { label: '3 Bulan Individual', price: 49000 },
+                    { label: '1 Bulan FamPlan', price: 14000 },
+                    { label: '1 Tahun Private', price: 145000 }
+                ]
+            },
+            {
+                id: 6,
+                name: 'Netflix Premium 4K',
+                publisher: 'Netflix Inc.',
+                category: 'app',
+                badge: 'POPULER',
+                badgeColor: 'from-red-600 to-rose-700',
+                discount: '-30%',
+                rating: '4.9',
+                icon: 'fa-film',
+                gradient: 'from-red-700 via-rose-800 to-slate-950',
+                requireZone: false,
+                placeholderId: 'Nomor WA Pengiriman',
+                packages: [
+                    { label: '1 Bulan Sharing 1P1U', price: 28000 },
+                    { label: '1 Bulan Private UHD', price: 115000 },
+                    { label: '3 Bulan Sharing', price: 79000 }
+                ]
+            },
+            {
+                id: 7,
+                name: 'Canva Pro Team',
+                publisher: 'Canva Pty',
+                category: 'app',
+                badge: 'HEMAT',
+                badgeColor: 'from-cyan-500 to-purple-600',
+                discount: '-40%',
+                rating: '4.9',
+                icon: 'fa-palette',
+                gradient: 'from-cyan-500 via-blue-500 to-purple-600',
+                requireZone: false,
+                placeholderId: 'Email Canva Anda',
+                packages: [
+                    { label: '1 Bulan Invite', price: 10000 },
+                    { label: '6 Bulan Invite', price: 35000 },
+                    { label: '1 Tahun Garansi', price: 55000 }
+                ]
+            },
+            {
+                id: 8,
+                name: 'Google Play Gift Card',
+                publisher: 'Google LLC',
+                category: 'voucher',
+                badge: 'RESMI',
+                badgeColor: 'from-blue-500 to-cyan-500',
+                discount: '-5%',
+                rating: '4.8',
+                icon: 'fa-brands fa-google-play',
+                gradient: 'from-blue-600 via-teal-500 to-emerald-500',
+                requireZone: false,
+                placeholderId: 'Email Pengiriman Kode',
+                packages: [
+                    { label: 'Voucher Rp 50.000', price: 48500 },
+                    { label: 'Voucher Rp 100.000', price: 96500 },
+                    { label: 'Voucher Rp 150.000', price: 144500 }
+                ]
+            },
+            {
+                id: 9,
+                name: 'Steam Wallet Code IDR',
+                publisher: 'Valve Corp',
+                category: 'voucher',
+                badge: 'INSTANT',
+                badgeColor: 'from-slate-600 to-blue-700',
+                discount: '-6%',
+                rating: '4.9',
+            // --- SUNTIK SOSMED (SMM PANEL: FOLLOWERS, LIKE, VIEWS) ---
+            {
+                id: 13,
+                name: 'Suntik Instagram (Followers, Like & Views)',
+                publisher: 'SMM Panel • Instagram',
+                category: 'smm',
+                smmTypes: ['followers', 'like', 'views'],
+                badge: 'TERLARIS',
+                badgeColor: 'from-pink-500 to-rose-600',
+                discount: '-25%',
+                rating: '4.9',
+                icon: 'fa-brands fa-instagram',
+                gradient: 'from-fuchsia-600 via-pink-500 to-amber-500',
+                requireZone: false,
+                isSmm: true,
+                estimate: '5–30 Menit (Auto)',
+                placeholderId: 'Username (@akun) atau Link Postingan IG',
+                servicePackages: {
+                    followers: [
+                        { label: '100 Followers Indo/Mix', price: 8500 },
+                        { label: '500 Followers Real Mix', price: 22000 },
+                        { label: '1.000 Followers Real', price: 39000 },
+                        { label: '5.000 Followers Real', price: 175000 },
+                        { label: '10.000 Followers Real', price: 330000 }
+                    ],
+                    like: [
+                        { label: '100 Likes Post/Reels', price: 3000 },
+                        { label: '500 Likes Post/Reels', price: 6500 },
+                        { label: '1.000 Likes Post/Reels', price: 11500 },
+                        { label: '5.000 Likes Post/Reels', price: 48000 },
+                        { label: '10.000 Likes Post/Reels', price: 89000 }
+                    ],
+                    views: [
+                        { label: '500 Views Reels/Video', price: 3500 },
+                        { label: '1.000 Views Reels FYP', price: 5000 },
+                        { label: '5.000 Views Reels FYP', price: 19000 },
+                        { label: '10.000 Views Reels FYP', price: 34000 }
+                    ]
+                },
+                packages: [
+                    { label: '100 Followers Indo/Mix', price: 8500 }
+                ]
+            },
+            {
+                id: 14,
+                name: 'Suntik TikTok (Followers, Like & Views)',
+                publisher: 'SMM Panel • TikTok',
+                category: 'smm',
+                smmTypes: ['followers', 'like', 'views'],
+                badge: 'FAST FYP',
+                badgeColor: 'from-cyan-500 to-pink-500',
+                discount: '-30%',
+                rating: '4.9',
+                icon: 'fa-brands fa-tiktok',
+                gradient: 'from-slate-900 via-cyan-600 to-pink-600',
+                requireZone: false,
+                isSmm: true,
+                estimate: '5–20 Menit (Auto)',
+                placeholderId: 'Username (@akun) atau Link Video TikTok',
+                servicePackages: {
+                    followers: [
+                        { label: '100 Followers HQ', price: 7500 },
+                        { label: '500 Followers HQ', price: 28000 },
+                        { label: '1.000 Followers HQ', price: 52000 },
+                        { label: '5.000 Followers HQ', price: 235000 },
+                        { label: '10.000 Followers HQ', price: 445000 }
+                    ],
+                    like: [
+                        { label: '100 Likes Cepat', price: 3500 },
+                        { label: '500 Likes Permanen', price: 7000 },
+                        { label: '1.000 Likes Permanen', price: 11000 },
+                        { label: '5.000 Likes Permanen', price: 46000 },
+                        { label: '10.000 Likes Permanen', price: 85000 }
+                    ],
+                    views: [
+                        { label: '1.000 Views FYP Boost', price: 4000 },
+                        { label: '5.000 Views FYP Boost', price: 9500 },
+                        { label: '10.000 Views FYP Boost', price: 14000 },
+                        { label: '50.000 Views FYP Boost', price: 55000 }
+                    ]
+                },
+                packages: [
+                    { label: '100 Followers HQ', price: 7500 }
+                ]
+            },
+            {
+                id: 15,
+                name: 'Suntik YouTube (Subs, Like & Views)',
+                publisher: 'SMM Panel • YouTube',
+                category: 'smm',
+                smmTypes: ['followers', 'like', 'views'],
+                badge: 'MONET',
+                badgeColor: 'from-red-500 to-orange-600',
+                discount: '-20%',
+                rating: '4.8',
+                icon: 'fa-brands fa-youtube',
+                gradient: 'from-red-600 via-rose-600 to-slate-900',
+                requireZone: false,
+                isSmm: true,
+                estimate: '10–30 Menit (Bertahap Aman)',
+                placeholderId: 'Link Channel atau Video YouTube',
+                servicePackages: {
+                    followers: [
+                        { label: '100 Subscribers Garansi', price: 29000 },
+                        { label: '500 Subscribers Garansi', price: 135000 },
+                        { label: '1.000 Subscribers Garansi', price: 255000 }
+                    ],
+                    like: [
+                        { label: '100 Likes Video YT', price: 9000 },
+                        { label: '500 Likes Video YT', price: 32000 },
+                        { label: '1.000 Likes Video YT', price: 58000 }
+                    ],
+                    views: [
+                        { label: '500 Views Real & Aman', price: 14000 },
+                        { label: '1.000 Views Real & Aman', price: 24000 },
+                        { label: '5.000 Views High Retention', price: 105000 },
+                        { label: '10.000 Views High Retention', price: 195000 }
+                    ]
+                },
+                packages: [
+                    { label: '100 Subscribers Garansi', price: 29000 }
+                ]
+            },
+            {
+                id: 16,
+                name: 'Suntik Facebook (Followers, Like & Views)',
+                publisher: 'SMM Panel • Facebook',
+                category: 'smm',
+                smmTypes: ['followers', 'like', 'views'],
+                badge: 'MURAH',
+                badgeColor: 'from-blue-500 to-sky-600',
+                discount: '-18%',
+                rating: '4.9',
+                icon: 'fa-brands fa-facebook',
+                gradient: 'from-blue-600 via-indigo-600 to-sky-700',
+                requireZone: false,
+                isSmm: true,
+                estimate: '5–30 Menit (Auto)',
+                placeholderId: 'Link Fanspage / Profil / Postingan FB',
+                servicePackages: {
+                    followers: [
+                        { label: '100 Page Followers/Likes', price: 8000 },
+                        { label: '500 Page Followers/Likes', price: 21000 },
+                        { label: '1.000 Page Followers/Likes', price: 38000 },
+                        { label: '5.000 Page Followers/Likes', price: 170000 }
+                    ],
+                    like: [
+                        { label: '100 Post Likes FB', price: 5000 },
+                        { label: '500 Post Likes FB', price: 14000 },
+                        { label: '1.000 Post Likes FB', price: 25000 }
+                    ],
+                    views: [
+                        { label: '1.000 Video Views FB', price: 6500 },
+                        { label: '5.000 Video Views FB', price: 24000 },
+                        { label: '10.000 Video Views FB', price: 42000 }
+                    ]
+                },
+                packages: [
+                    { label: '100 Page Followers/Likes', price: 8000 }
+                ]
+            },
+            // --- TRANSFER E-WALLET (DANA, OVO, SHOPEEPAY, GOPAY) ---
+            {
+                id: 17,
+                name: 'Transfer DANA',
+                publisher: 'Saldo E-Wallet • DANA',
+                category: 'ewallet',
+                badge: 'ADMIN 1K',
+                badgeColor: 'from-sky-500 to-blue-600',
+                discount: 'INSTAN',
+                rating: '5.0',
+                icon: 'fa-wallet',
+                gradient: 'from-sky-500 via-blue-600 to-cyan-600',
+                requireZone: true,
+                isEwallet: true,
+                adminFee: 1000,
+                placeholderId: 'No. HP Tujuan (0812xxxxxxxx)',
+                placeholderZone: 'Nama Penerima (Opsional)',
+                packages: [
+                    { label: 'Rp 10.000', price: 10000 },
+                    { label: 'Rp 20.000', price: 20000 },
+                    { label: 'Rp 25.000', price: 25000 },
+                    { label: 'Rp 50.000', price: 50000 },
+                    { label: 'Rp 100.000', price: 100000 },
+                    { label: 'Rp 200.000', price: 200000 },
+                    { label: 'Rp 500.000', price: 500000 }
+                ]
+            },
+            {
+                id: 18,
+                name: 'Transfer OVO',
+                publisher: 'Saldo E-Wallet • OVO',
+                category: 'ewallet',
+                badge: 'ADMIN 1.5K',
+                badgeColor: 'from-purple-500 to-indigo-600',
+                discount: 'INSTAN',
+                rating: '4.9',
+                icon: 'fa-circle-dot',
+                gradient: 'from-purple-600 via-violet-600 to-indigo-700',
+                requireZone: true,
+                isEwallet: true,
+                adminFee: 1500,
+                placeholderId: 'No. HP Tujuan (0812xxxxxxxx)',
+                placeholderZone: 'Nama Penerima (Opsional)',
+                packages: [
+                    { label: 'Rp 10.000', price: 10000 },
+                    { label: 'Rp 20.000', price: 20000 },
+                    { label: 'Rp 25.000', price: 25000 },
+                    { label: 'Rp 50.000', price: 50000 },
+                    { label: 'Rp 100.000', price: 100000 },
+                    { label: 'Rp 200.000', price: 200000 },
+                    { label: 'Rp 500.000', price: 500000 }
+                ]
+            },
+            {
+                id: 19,
+                name: 'Transfer ShopeePay',
+                publisher: 'Saldo E-Wallet • ShopeePay',
+                category: 'ewallet',
+                badge: 'ADMIN 1K',
+                badgeColor: 'from-orange-500 to-red-500',
+                discount: 'INSTAN',
+                rating: '5.0',
+                icon: 'fa-bag-shopping',
+                gradient: 'from-orange-500 via-amber-500 to-red-600',
+                requireZone: true,
+                isEwallet: true,
+                adminFee: 1000,
+                placeholderId: 'No. HP Tujuan (0812xxxxxxxx)',
+                placeholderZone: 'Nama Penerima (Opsional)',
+                packages: [
+                    { label: 'Rp 10.000', price: 10000 },
+                    { label: 'Rp 20.000', price: 20000 },
+                    { label: 'Rp 25.000', price: 25000 },
+                    { label: 'Rp 50.000', price: 50000 },
+                    { label: 'Rp 100.000', price: 100000 },
+                    { label: 'Rp 200.000', price: 200000 },
+                    { label: 'Rp 500.000', price: 500000 }
+                ]
+            },
+            {
+                id: 20,
+                name: 'Transfer GoPay',
+                publisher: 'Saldo E-Wallet • GoPay',
+                category: 'ewallet',
+                badge: 'ADMIN 1.5K',
+                badgeColor: 'from-emerald-500 to-cyan-600',
+                discount: 'INSTAN',
+                rating: '4.9',
+                icon: 'fa-money-bill-wave',
+                gradient: 'from-emerald-500 via-teal-500 to-sky-600',
+                requireZone: true,
+                isEwallet: true,
+                adminFee: 1500,
+                placeholderId: 'No. HP Tujuan (0812xxxxxxxx)',
+                placeholderZone: 'Nama Penerima (Opsional)',
+                packages: [
+                    { label: 'Rp 10.000', price: 10000 },
+                    { label: 'Rp 20.000', price: 20000 },
+                    { label: 'Rp 25.000', price: 25000 },
+                    { label: 'Rp 50.000', price: 50000 },
+                    { label: 'Rp 100.000', price: 100000 },
+                    { label: 'Rp 200.000', price: 200000 },
+                    { label: 'Rp 500.000', price: 500000 }
+                ]
+            }
+        ];
+
+        const paymentMethods = [
+            { id: 'QRIS', label: 'QRIS', icon: 'fa-qrcode' },
+            { id: 'DANA', label: 'DANA', icon: 'fa-wallet' },
+            { id: 'OVO', label: 'OVO', icon: 'fa-circle-dot' },
+            { id: 'GoPay', label: 'GoPay', icon: 'fa-money-bill-wave' },
+            { id: 'ShopeePay', label: 'ShopeePay', icon: 'fa-bag-shopping' },
+            { id: 'Transfer Bank', label: 'Bank', icon: 'fa-building-columns' }
+        ];
+
+        // --- 3. STATE APLIKASI ---
+        let activeCategory = 'all';
+        let activeSmmSubFilter = 'all';
+        let selectedSmmType = 'followers';
+        let searchQuery = '';
+        let selectedProduct = null;
+        let selectedPackageIndex = 0;
+        let customNominalAmount = 0;
+        let selectedPayment = 'QRIS';
+        let cart = JSON.parse(localStorage.getItem('fanz_cart') || '[]');
+        let history = JSON.parse(localStorage.getItem('fanz_history') || '[]');
+
+        const smmSubFilters = [
+            { id: 'all', name: 'Semua', icon: 'fa-layer-group' },
+            { id: 'followers', name: 'Followers', icon: 'fa-users' },
+            { id: 'like', name: 'Like', icon: 'fa-heart' },
+            { id: 'views', name: 'Views', icon: 'fa-eye' }
+        ];
+
+        // Helper Format Rupiah
+        const formatRp = (num) => 'Rp ' + num.toLocaleString('id-ID');
+
+        // --- 4. RENDER KATEGORI ---
+        function renderCategories() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = categories.map(cat => {
+                const isActive = activeCategory === cat.id;
+                return `
+                    <button 
+                        onclick="selectCategory('${cat.id}')"
+                        class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition border
+                        ${isActive 
+                            ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 border-cyan-300 shadow-neon-cyan' 
+                            : 'glass text-slate-300 border-slate-700/70 hover:border-cyan-400/50 hover:text-cyan-200'}"
+                    >
+                        <i class="fa-solid ${cat.icon}"></i>
+                        ${cat.name}
+                    </button>
+                `;
+            }).join('');
+
+            const smmSubWrap = document.getElementById('smmSubFilters');
+            if (activeCategory === 'smm') {
+                smmSubWrap.classList.remove('hidden');
+                renderSmmSubFilters();
+            } else {
+                smmSubWrap.classList.add('hidden');
+            }
+        }
+
+        function renderSmmSubFilters() {
+            const container = document.getElementById('smmSubFilterButtons');
+            container.innerHTML = smmSubFilters.map(sf => {
+                const isActive = activeSmmSubFilter === sf.id;
+                return `
+                    <button
+                        onclick="selectSmmSubFilter('${sf.id}')"
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition border
+                        ${isActive
+                            ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white border-pink-300 shadow-neon-purple'
+                            : 'bg-slate-900/70 text-slate-300 border-slate-700 hover:border-purple-400/60'}"
+                    >
+                        <i class="fa-solid ${sf.icon}"></i>
+                        ${sf.name}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectSmmSubFilter(subId) {
+            activeSmmSubFilter = subId;
+            renderSmmSubFilters();
+            renderProducts();
+        }
+
+        function selectCategory(catId) {
+            activeCategory = catId;
+            if (catId !== 'smm') activeSmmSubFilter = 'all';
+            renderCategories();
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.toLowerCase().trim();
+            // Sinkronisasi input desktop & mobile
+            const dInput = document.getElementById('searchInputDesktop');
+            const mInput = document.getElementById('searchInputMobile');
+            if (dInput && dInput.value !== val) dInput.value = val;
+            if (mInput && mInput.value !== val) mInput.value = val;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            activeCategory = 'all';
+            activeSmmSubFilter = 'all';
+            handleSearch('');
+            renderCategories();
+        }
+
+        function toggleMobileSearch() {
+            const bar = document.getElementById('mobileSearchBar');
+            bar.classList.toggle('hidden');
+            if (!bar.classList.contains('hidden')) {
+                document.getElementById('searchInputMobile').focus();
+            }
+        }
+
+        // --- 5. RENDER PRODUK ---
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countLabel = document.getElementById('productCount');
+
+            const filtered = products.filter(p => {
+                const matchCat = activeCategory === 'all' || p.category === activeCategory;
+                const matchSmm = activeCategory !== 'smm' || activeSmmSubFilter === 'all' || (p.smmTypes && p.smmTypes.includes(activeSmmSubFilter));
+                const matchSearch = p.name.toLowerCase().includes(searchQuery) || p.publisher.toLowerCase().includes(searchQuery);
+                return matchCat && matchSmm && matchSearch;
+            });
+
+            countLabel.textContent = `Menampilkan ${filtered.length} item`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => {
+                const startPrice = p.isSmm && p.servicePackages
+                    ? Math.min(...Object.values(p.servicePackages).flat().map(pkg => pkg.price))
+                    : Math.min(...p.packages.map(pkg => pkg.price));
+                const iconClass = p.icon.startsWith('fa-brands') ? p.icon : `fa-solid ${p.icon}`;
+                return `
+                    <article 
+                        onclick="openProductModal(${p.id})"
+                        class="glass rounded-2xl overflow-hidden border border-slate-700/60 card-hover cursor-pointer flex flex-col group"
+                    >
+                        <!-- Banner Kartu -->
+                        <div class="relative h-28 sm:h-32 bg-gradient-to-br ${p.gradient} flex items-center justify-center overflow-hidden p-3">
+                            <div class="absolute inset-0 bg-black/15"></div>
+                            <i class="${iconClass} text-4xl sm:text-5xl text-white/95 drop-shadow-lg group-hover:scale-110 transition duration-300 relative z-10"></i>
+                            
+                            <!-- Badge Promo -->
+                            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-gradient-to-r ${p.badgeColor} text-[9px] font-extrabold text-white tracking-wider shadow">
+                                ${p.badge}
+                            </span>
+                            <!-- Diskon -->
+                            <span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-md bg-slate-950/75 border border-white/15 text-[10px] font-bold text-cyan-300">
+                                ${p.discount}
+                            </span>
+                        </div>
+
+                        <!-- Info Produk -->
+                        <div class="p-3 flex-1 flex flex-col justify-between gap-2">
+                            <div>
+                                <p class="text-[10px] text-cyan-400/90 font-semibold truncate">${p.publisher}</p>
+                                <h4 class="font-bold text-xs sm:text-sm text-white leading-snug line-clamp-2 mt-0.5">${p.name}</h4>
+                            </div>
+                            <div class="pt-1 border-t border-slate-700/50 flex items-center justify-between">
+                                <div>
+                                    <p class="text-[9px] text-slate-400">Mulai dari</p>
+                                    <p class="text-xs sm:text-sm font-extrabold text-cyan-300">${formatRp(startPrice)}</p>
+                                </div>
+                                <div class="flex items-center gap-1 text-[10px] text-amber-400 font-bold bg-amber-500/10 px-1.5 py-0.5 rounded-md border border-amber-500/20">
+                                    <i class="fa-solid fa-star"></i> ${p.rating}
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // --- 6. MODAL DETAIL PRODUK ---
+        function openProductModal(id) {
+            selectedProduct = products.find(p => p.id === id);
+            if (!selectedProduct) return;
+
+            selectedPackageIndex = 0;
+            customNominalAmount = 0;
+            selectedPayment = 'QRIS';
+
+            const iconEl = document.getElementById('modalIcon');
+            const iconClass = selectedProduct.icon.startsWith('fa-brands') ? selectedProduct.icon : `fa-solid ${selectedProduct.icon}`;
+            iconEl.className = `w-11 h-11 rounded-xl bg-gradient-to-br ${selectedProduct.gradient} flex items-center justify-center text-xl text-white shadow-lg`;
+            iconEl.innerHTML = `<i class="${iconClass}"></i>`;
+
+            document.getElementById('modalTitle').textContent = selectedProduct.name;
+            document.getElementById('modalCategory').textContent = selectedProduct.publisher;
+            document.getElementById('inputTargetId').value = '';
+            document.getElementById('inputTargetId').placeholder = selectedProduct.placeholderId;
+
+            const zoneInput = document.getElementById('inputZoneId');
+            zoneInput.value = '';
+            zoneInput.placeholder = selectedProduct.placeholderZone || 'Zone / Server ID';
+            if (selectedProduct.requireZone) {
+                zoneInput.classList.remove('hidden');
+            } else {
+                zoneInput.classList.add('hidden');
+            }
+
+            // Label & Box Khusus Suntik Sosmed / E-Wallet
+            const smmBox = document.getElementById('smmEstimateBox');
+            const smmNoteBox = document.getElementById('smmNoteBox');
+            const smmServiceTypeSection = document.getElementById('smmServiceTypeSection');
+            const customNomWrap = document.getElementById('customNominalWrapper');
+            const customNomInput = document.getElementById('inputCustomNominal');
+            if (customNomInput) customNomInput.value = '';
+
+            if (selectedProduct.isSmm && selectedProduct.servicePackages) {
+                selectedSmmType = (activeSmmSubFilter !== 'all' && selectedProduct.servicePackages[activeSmmSubFilter])
+                    ? activeSmmSubFilter
+                    : 'followers';
+                document.getElementById('modalStep1Label').innerHTML = `<span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px]">1</span> Link / Username Akun atau Postingan`;
+                document.getElementById('modalStep2Label').innerHTML = `<span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px]">3</span> Pilih Paket Nominal`;
+                document.getElementById('modalStep3Label').innerHTML = `<span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px]">4</span> Metode Pembayaran`;
+                document.getElementById('smmEstimateText').textContent = selectedProduct.estimate || '5–30 Menit';
+                smmBox.classList.remove('hidden');
+                smmNoteBox.classList.remove('hidden');
+                smmServiceTypeSection.classList.remove('hidden');
+                customNomWrap.classList.add('hidden');
+                renderSmmServiceTypeOptions();
+            } else if (selectedProduct.isEwallet) {
+                document.getElementById('modalStep1Label').innerHTML = `<span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px]">1</span> Nomor HP Tujuan & Nama Penerima`;
+                document.getElementById('modalStep2Label').innerHTML = `<span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px]">2</span> Pilih Nominal Transfer`;
+                document.getElementById('modalStep3Label').innerHTML = `<span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px]">3</span> Metode Pembayaran`;
+                smmBox.classList.add('hidden');
+                smmNoteBox.classList.add('hidden');
+                smmServiceTypeSection.classList.add('hidden');
+                customNomWrap.classList.remove('hidden');
+            } else {
+                document.getElementById('modalStep1Label').innerHTML = `<span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px]">1</span> Masukkan Data Tujuan`;
+                document.getElementById('modalStep2Label').innerHTML = `<span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px]">2</span> Pilih Nominal / Paket`;
+                document.getElementById('modalStep3Label').innerHTML = `<span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px]">3</span> Metode Pembayaran`;
+                smmBox.classList.add('hidden');
+                smmNoteBox.classList.add('hidden');
+                smmServiceTypeSection.classList.add('hidden');
+                customNomWrap.classList.add('hidden');
+            }
+
+            renderNominalOptions();
+            renderPaymentOptions();
+            updateModalSummary();
+
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        function renderSmmServiceTypeOptions() {
+            const types = [
+                { id: 'followers', label: 'Followers', icon: 'fa-users' },
+                { id: 'like', label: 'Like', icon: 'fa-heart' },
+                { id: 'views', label: 'Views', icon: 'fa-eye' }
+            ];
+            const grid = document.getElementById('smmServiceTypeGrid');
+            grid.innerHTML = types.map(t => {
+                const active = selectedSmmType === t.id;
+                return `
+                    <button
+                        onclick="selectSmmServiceType('${t.id}')"
+                        class="flex flex-col items-center gap-1 p-2.5 rounded-xl border text-[11px] font-bold transition
+                        ${active
+                            ? 'bg-gradient-to-br from-cyan-500/25 to-purple-500/25 border-cyan-400 text-cyan-200 shadow-neon-cyan'
+                            : 'bg-slate-900/70 border-slate-700/80 text-slate-400 hover:border-slate-500'}"
+                    >
+                        <i class="fa-solid ${t.icon} text-sm"></i>
+                        <span>${t.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectSmmServiceType(typeId) {
+            selectedSmmType = typeId;
+            selectedPackageIndex = 0;
+            renderSmmServiceTypeOptions();
+            renderNominalOptions();
+            updateModalSummary();
+        }
+
+        function getActivePackages() {
+            if (selectedProduct && selectedProduct.isSmm && selectedProduct.servicePackages) {
+                return selectedProduct.servicePackages[selectedSmmType] || selectedProduct.servicePackages.followers;
+            }
+            return selectedProduct ? selectedProduct.packages : [];
+        }
+
+        function handleCustomNominalInput(val) {
+            const parsed = parseInt(val, 10);
+            if (!isNaN(parsed) && parsed > 0) {
+                customNominalAmount = parsed;
+                selectedPackageIndex = -1;
+            } else {
+                customNominalAmount = 0;
+                selectedPackageIndex = 0;
+            }
+            renderNominalOptions();
+            updateModalSummary();
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+
+        function renderNominalOptions() {
+            const grid = document.getElementById('nominalGrid');
+            const activePackages = getActivePackages();
+            grid.innerHTML = activePackages.map((pkg, idx) => {
+                const active = idx === selectedPackageIndex;
+                return `
+                    <button 
+                        onclick="selectedPackageIndex=${idx}; customNominalAmount=0; const ci=document.getElementById('inputCustomNominal'); if(ci) ci.value=''; renderNominalOptions(); updateModalSummary();"
+                        class="text-left p-3 rounded-xl border transition
+                        ${active 
+                            ? 'bg-cyan-500/15 border-cyan-400 shadow-neon-cyan' 
+                            : 'bg-slate-900/70 border-slate-700/80 hover:border-slate-500'}"
+                    >
+                        <p class="text-xs font-bold text-white leading-tight">${pkg.label}</p>
+                        <p class="text-xs font-extrabold ${active ? 'text-cyan-300' : 'text-purple-300'} mt-1">${formatRp(pkg.price)}</p>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderPaymentOptions() {
+            const grid = document.getElementById('paymentGrid');
+            grid.innerHTML = paymentMethods.map(pm => {
+                const active = pm.id === selectedPayment;
+                return `
+                    <button 
+                        onclick="selectedPayment='${pm.id}'; renderPaymentOptions(); updateModalSummary();"
+                        class="flex flex-col items-center gap-1 p-2.5 rounded-xl border text-[11px] font-bold transition
+                        ${active 
+                            ? 'bg-purple-500/20 border-purple-400 text-purple-200 shadow-neon-purple' 
+                            : 'bg-slate-900/70 border-slate-700/80 text-slate-400 hover:border-slate-500'}"
+                    >
+                        <i class="fa-solid ${pm.icon} text-sm"></i>
+                        <span>${pm.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function updateModalSummary() {
+            const adminRow = document.getElementById('adminFeeRow');
+            let basePrice = 0;
+            let adminFee = 0;
+
+            if (selectedProduct.isEwallet && selectedPackageIndex === -1 && customNominalAmount > 0) {
+                basePrice = customNominalAmount;
+            } else {
+                const activePackages = getActivePackages();
+                const pkg = activePackages[selectedPackageIndex] || activePackages[0];
+                basePrice = pkg.price;
+            }
+
+            if (selectedProduct.isEwallet) {
+                adminFee = selectedProduct.adminFee || 1000;
+                adminRow.classList.remove('hidden');
+                document.getElementById('modalNominalBase').textContent = formatRp(basePrice);
+                document.getElementById('modalAdminFee').textContent = formatRp(adminFee);
+            } else {
+                adminRow.classList.add('hidden');
+            }
+
+            document.getElementById('modalTotalPrice').textContent = formatRp(basePrice + adminFee);
+            document.getElementById('modalSelectedPayment').textContent = selectedPayment;
+        }
+
+        function getOrderItemFromModal() {
+            const targetId = document.getElementById('inputTargetId').value.trim();
+            const zoneId = document.getElementById('inputZoneId').value.trim();
+            if (!targetId) {
+                showToast('Masukkan User ID / Link / No. HP tujuan dulu ya!', 'error');
+                document.getElementById('inputTargetId').focus();
+                return null;
+            }
+
+            let packageLabel = '';
+            let finalPrice = 0;
+
+            if (selectedProduct.isEwallet && selectedPackageIndex === -1) {
+                if (customNominalAmount < 10000) {
+                    showToast('Nominal kustom minimal Rp 10.000!', 'error');
+                    document.getElementById('inputCustomNominal').focus();
+                    return null;
+                }
+                const fee = selectedProduct.adminFee || 1000;
+                packageLabel = `Transfer ${formatRp(customNominalAmount)} (+Admin ${formatRp(fee)})`;
+                finalPrice = customNominalAmount + fee;
+            } else {
+                const activePackages = getActivePackages();
+                const pkg = activePackages[selectedPackageIndex] || activePackages[0];
+                if (selectedProduct.isEwallet) {
+                    const fee = selectedProduct.adminFee || 1000;
+                    packageLabel = `Transfer ${pkg.label} (+Admin ${formatRp(fee)})`;
+                    finalPrice = pkg.price + fee;
+                } else if (selectedProduct.isSmm) {
+                    const typeName = selectedSmmType.charAt(0).toUpperCase() + selectedSmmType.slice(1);
+                    packageLabel = `[${typeName}] ${pkg.label}`;
+                    finalPrice = pkg.price;
+                } else {
+                    packageLabel = pkg.label;
+                    finalPrice = pkg.price;
+                }
+            }
+
+            return {
+                uid: Date.now() + Math.floor(Math.random() * 1000),
+                productName: selectedProduct.name,
+                packageLabel,
+                price: finalPrice,
+                target: selectedProduct.requireZone && zoneId ? `${targetId} (${zoneId})` : targetId,
+                payment: selectedPayment
+            };
+        }
+
+        function addToCartFromModal() {
+            const item = getOrderItemFromModal();
+            if (!item) return;
+            cart.push(item);
+            saveCart();
+            updateCartBadge();
+            closeProductModal();
+            showToast('Berhasil ditambahkan ke keranjang!', 'success');
+        }
+
+        function buyNowFromModal() {
+            const item = getOrderItemFromModal();
+            if (!item) return;
+            const invoice = createInvoice([item], item.payment, item.price);
+            closeProductModal();
+            showInvoiceModal(invoice);
+        }
+
+        // --- 7. KERANJANG BELANJA ---
+        function saveCart() {
+            localStorage.setItem('fanz_cart', JSON.stringify(cart));
+        }
+
+        function updateCartBadge() {
+            const count = cart.length;
+            const b1 = document.getElementById('cartBadge');
+            const b2 = document.getElementById('cartBadgeNav');
+            [b1, b2].forEach(el => {
+                el.textContent = count;
+                if (count > 0) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+        }
+
+        function toggleCartDrawer(show) {
+            const drawer = document.getElementById('cartDrawer');
+            if (show) {
+                renderCartItems();
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cartItemsContainer');
+            const totalEl = document.getElementById('cartTotalPrice');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center space-y-2 py-12">
+                        <i class="fa-solid fa-cart-arrow-down text-4xl text-slate-600"></i>
+                        <p class="text-sm font-bold text-slate-300">Keranjang masih kosong</p>
+                        <p class="text-xs text-slate-500">Pilih produk digital favoritmu sekarang!</p>
+                    </div>
+                `;
+                totalEl.textContent = 'Rp 0';
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            totalEl.textContent = formatRp(total);
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="rounded-2xl bg-slate-900/80 border border-slate-700/70 p-3 flex items-start justify-between gap-3">
+                    <div class="space-y-1 min-w-0">
+                        <p class="text-xs font-bold text-white truncate">${item.productName}</p>
+                        <p class="text-[11px] text-cyan-300 font-semibold">${item.packageLabel}</p>
+                        <p class="text-[10px] text-slate-400">Tujuan: <span class="text-slate-200">${item.target}</span></p>
+                        <p class="text-xs font-extrabold text-purple-300">${formatRp(item.price)} <span class="text-[10px] font-normal text-slate-400">• ${item.payment}</span></p>
+                    </div>
+                    <button onclick="removeCartItem(${idx})" class="w-8 h-8 rounded-lg bg-pink-500/15 text-pink-400 hover:bg-pink-500/25 flex items-center justify-center shrink-0 transition">
+                        <i class="fa-solid fa-trash text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function removeCartItem(idx) {
+            cart.splice(idx, 1);
+            saveCart();
+            updateCartBadge();
+            renderCartItems();
+        }
+
+        function checkoutCart() {
+            if (cart.length === 0) {
+                showToast('Keranjang belanja masih kosong!', 'error');
+                return;
+            }
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            const payment = cart[0].payment || 'QRIS';
+            const invoice = createInvoice([...cart], payment, total);
+            cart = [];
+            saveCart();
+            updateCartBadge();
+            toggleCartDrawer(false);
+            showInvoiceModal(invoice);
+        }
+
+        // --- 8. INVOICE & RIWAYAT TRANSAKSI ---
+        function createInvoice(items, payment, total) {
+            const invoice = {
+                id: 'FNZ-' + Math.floor(100000 + Math.random() * 900000),
+                date: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
+                items,
+                payment,
+                total,
+                status: 'SUKSES'
+            };
+            history.unshift(invoice);
+            localStorage.setItem('fanz_history', JSON.stringify(history));
+            return invoice;
+        }
+
+        function showInvoiceModal(inv) {
+            document.getElementById('invNumber').textContent = inv.id;
+            document.getElementById('invPayment').textContent = inv.payment;
+            document.getElementById('invTotal').textContent = formatRp(inv.total);
+            document.getElementById('invoiceModal').classList.remove('hidden');
+        }
+
+        function closeInvoiceModal() {
+            document.getElementById('invoiceModal').classList.add('hidden');
+        }
+
+        function renderHistory() {
+            const container = document.getElementById('historyList');
+            if (history.length === 0) {
+                container.innerHTML = `
+                    <div class="glass rounded-2xl p-10 text-center space-y-2 border border-slate-700/50">
+                        <i class="fa-solid fa-receipt text-4xl text-slate-600"></i>
+                        <p class="text-sm font-bold text-slate-300">Belum ada transaksi</p>
+                        <p class="text-xs text-slate-500">Riwayat pesanan Anda akan muncul di sini.</p>
+                    </div>
+                `;
+                return;
+            }
+            container.innerHTML = history.map(inv => `
+                <div class="glass rounded-2xl p-4 border border-cyan-500/20 space-y-2.5">
+                    <div class="flex items-center justify-between border-b border-slate-700/50 pb-2">
+                        <div>
+                            <p class="font-mono text-xs font-bold text-cyan-300">${inv.id}</p>
+                            <p class="text-[10px] text-slate-400">${inv.date}</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold">
+                            ${inv.status}
+                        </span>
+                    </div>
+                    <div class="space-y-1">
+                        ${inv.items.map(it => `
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-200">${it.productName} <span class="text-slate-400">(${it.packageLabel})</span></span>
+                                <span class="text-slate-300 font-semibold">${formatRp(it.price)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-700/50 text-xs">
+                        <span class="text-slate-400">Via ${inv.payment}</span>
+                        <span class="font-display font-bold text-cyan-300">${formatRp(inv.total)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function clearHistory() {
+            history = [];
+            localStorage.removeItem('fanz_history');
+            renderHistory();
+            showToast('Riwayat transaksi dibersihkan.', 'info');
+        }
+
+        // --- 9. NAVIGASI TAB & TOAST ---
+        function switchTab(tab) {
+            ['home', 'history', 'help'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`nav-${t}`);
+                if (btn) {
+                    btn.classList.remove('text-cyan-400');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+            document.getElementById(`view-${tab}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${tab}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('text-cyan-400');
+            }
+            if (tab === 'history') renderHistory();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let toastTimer;
+        function showToast(msg, type = 'info') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            document.getElementById('toastMessage').textContent = msg;
+
+            icon.className = type === 'success' 
+                ? 'fa-solid fa-circle-check text-emerald-400' 
+                : type === 'error' 
+                ? 'fa-solid fa-triangle-exclamation text-pink-400' 
+                : 'fa-solid fa-circle-info text-cyan-400';
+
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        // --- INISIALISASI ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCategories();
+            renderProducts();
+            updateCartBadge();
+        });
+    </script>
+</body>
+</html>
+echo "# fanz_store" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/arfan-jamus/fanz_store.git
+git push -u origin main
